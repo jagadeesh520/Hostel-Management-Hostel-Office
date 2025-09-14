@@ -1,35 +1,8 @@
 // src/components/HostelOfficeDashboard.tsx
 import React, { useEffect, useRef, useState, type JSX } from "react";
 import { API_BASE_URL } from "../config";
-
-// Common Header Component
-const Header = () => {
-  return (
-    <header className="bg-primary text-white shadow-lg">
-      <div className="container-fluid d-flex justify-content-between align-items-center py-3">
-        <div className="d-flex align-items-center">
-          <h1 className="h4 mb-0">🏫 Hostel Management System</h1>
-        </div>
-        <div>
-          <a href="/" className="btn btn-light btn-sm">
-            🏠 Home
-          </a>
-        </div>
-      </div>
-    </header>
-  );
-};
-
-// Common Footer Component
-const Footer = () => {
-  return (
-    <footer className="bg-dark text-light mt-auto py-3">
-      <div className="container-fluid text-center">
-        <p className="mb-0">© {new Date().getFullYear()} Hostel Management System. All rights reserved.</p>
-      </div>
-    </footer>
-  );
-};
+import Header from "./common/Header";
+import Footer from "./common/Footer";
 
 type Challan = {
   _id: string;
@@ -344,7 +317,7 @@ export default function HostelOfficeDashboard(): JSX.Element {
 
   return (
     <div className="d-flex flex-column min-vh-100">
-      <Header />
+      <Header title={"Billing Details"} />
       
       <main className="container-fluid flex-grow-1 py-4 bg-light">
         {/* Header */}

@@ -4,38 +4,11 @@ import type { ChangeEvent, FormEvent, JSX } from "react";
 import axios from "axios";
 import type { AxiosResponse } from "axios";
 import { API_BASE_URL } from "../config";
+import { FaClipboardList, FaHome } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
+import Header from "./common/Header";
+import Footer from "./common/Footer";
 
-// Common Header Component
-const Header = () => {
-  return (
-    <header className="bg-primary text-white shadow-lg">
-      <div className="container-fluid d-flex justify-content-between align-items-center py-3">
-        <div className="d-flex align-items-center">
-          <h1 className="h4 mb-0">🏫 Hostel Management System</h1>
-        </div>
-        <div>
-          <a href="/" className="btn btn-light btn-sm">
-            🏠 Home
-          </a>
-        </div>
-      </div>
-    </header>
-  );
-};
-
-// Common Footer Component
-const Footer = () => {
-  return (
-    <footer className="bg-dark text-light mt-auto py-3">
-      <div className="container-fluid text-center">
-        <p className="mb-0">
-          © {new Date().getFullYear()} Hostel Management System. All rights
-          reserved.
-        </p>
-      </div>
-    </footer>
-  );
-};
 
 interface UploadResponse {
   success?: boolean;
@@ -735,7 +708,7 @@ export default function DuesUpload(): JSX.Element {
 
   return (
     <div className="d-flex flex-column min-vh-100">
-      <Header />
+      <Header title={"Due Details"} />
       <div className="card shadow-sm">
         <div className="card-header bg-secondary text-white d-flex align-items-center">
           <h2 className="h5 mb-0 me-3">

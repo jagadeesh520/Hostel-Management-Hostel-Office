@@ -3,31 +3,44 @@ import React, { useState } from "react";
 import { API_BASE_URL } from "../config";
 import * as XLSX from "xlsx";
 import { saveAs } from "file-saver";
+import { useNavigate } from "react-router-dom";
+import { FaHome, FaClipboardList } from "react-icons/fa";
 
-// Common Header Component
-const Header = () => {
+// Common Header Component (matches dashboard style)
+const Header: React.FC = () => {
+  const navigate = useNavigate();
+
   return (
-    <header className="bg-primary text-white shadow-lg">
-      <div className="container-fluid d-flex justify-content-between align-items-center py-3">
-        <div className="d-flex align-items-center">
-          <h1 className="h4 mb-0">🏫 Hostel Management System</h1>
+    <header
+      className="py-3"
+      style={{
+        background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+        boxShadow: "0 4px 6px rgba(0,0,0,0.1)",
+      }}
+    >
+      <div className="container-fluid d-flex justify-content-between align-items-center">
+        <div className="d-flex align-items-center text-white">
+          <FaClipboardList size={24} className="me-2" />
+          <h1 className="h5 mb-0 fw-bold">Attendance Report</h1>
         </div>
-        <div>
-          <a href="/" className="btn btn-light btn-sm">
-            🏠 Home
-          </a>
-        </div>
+        <button
+          className="btn btn-light btn-sm d-flex align-items-center"
+          onClick={() => navigate("/hostel/dashboard")}
+        >
+          <FaHome className="me-2" /> Home
+        </button>
       </div>
     </header>
   );
 };
 
-// Common Footer Component
-const Footer = () => {
+// Common Footer Component (same as dashboard)
+const Footer: React.FC = () => {
   return (
     <footer className="bg-dark text-light mt-auto py-3">
-      <div className="container-fluid text-center">
-        <p className="mb-0">© {new Date().getFullYear()} Hostel Management System. All rights reserved.</p>
+      <div className="container-fluid text-center small">
+        © {new Date().getFullYear()} Hostel Management System. All rights
+        reserved.
       </div>
     </footer>
   );
@@ -75,18 +88,21 @@ export default function AttendanceReport() {
   return (
     <div className="d-flex flex-column min-vh-100">
       <Header />
-      
+
       <main className="container-fluid flex-grow-1 py-4 bg-light">
         {/* Page header */}
         <div className="mb-4 text-center">
-          <h2 className="fw-bold">📊 Attendance Report</h2>
+          <h2 className="fw-bold text-dark"> Attendance Report</h2>
           <p className="text-muted">
             Generate and download attendance summary for a selected date range.
           </p>
         </div>
 
         {/* Filters card */}
-        <div className="card shadow-sm mb-4 mx-auto" style={{ maxWidth: '1200px' }}>
+        <div
+          className="card shadow-sm mb-4 mx-auto"
+          style={{ maxWidth: "1200px", borderRadius: "12px" }}
+        >
           <div className="card-body">
             <h5 className="card-title mb-3">Filter Options</h5>
             <div className="row g-3">
@@ -137,12 +153,18 @@ export default function AttendanceReport() {
 
         {/* Report card */}
         {report.length > 0 && (
-          <div className="card shadow-sm mx-auto" style={{ maxWidth: '1200px' }}>
+          <div
+            className="card shadow-sm mx-auto"
+            style={{ maxWidth: "1200px", borderRadius: "12px" }}
+          >
             <div className="card-body">
               <h5 className="card-title mb-3">Report Results</h5>
               <div className="table-responsive">
                 <table className="table table-bordered table-hover align-middle">
-                  <thead className="table-light">
+                  <thead
+                    className="table-light"
+                    style={{ borderRadius: "12px" }}
+                  >
                     <tr>
                       <th>Roll No</th>
                       <th>Student Name</th>
@@ -177,13 +199,16 @@ export default function AttendanceReport() {
 
         {/* No data message */}
         {!loading && report.length === 0 && (
-          <div className="alert alert-info mt-3 mx-auto" style={{ maxWidth: '1200px' }}>
+          <div
+            className="alert alert-info mt-3 mx-auto"
+            style={{ maxWidth: "1200px" }}
+          >
             No report generated yet. Please select filters and click{" "}
             <b>Generate Report</b>.
           </div>
         )}
       </main>
-      
+
       <Footer />
     </div>
   );

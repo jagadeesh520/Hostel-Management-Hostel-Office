@@ -22,7 +22,7 @@ const Header = () => {
           <h1 className="h4 mb-0">🏫 Hostel Management System</h1>
         </div>
         <div>
-          <a href="/" className="btn btn-light btn-sm">
+          <a href="/hostel/dashboard" className="btn btn-light btn-sm">
             🏠 Home
           </a>
         </div>

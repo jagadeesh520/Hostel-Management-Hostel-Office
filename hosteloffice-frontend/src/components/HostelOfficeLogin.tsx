@@ -94,16 +94,38 @@ export default function HostelOfficerLogin(): JSX.Element {
         throw new Error(payload.message || "Login failed");
       }
 
-      const { token, user } = payload as { token?: string; user?: any };
+      // backend returns { token, user } (and optionally authToken)
+      const token = (payload.authToken as string) ?? (payload.token as string);
+      const user = payload.user ?? null;
+
       if (!token) throw new Error("No token returned from server");
 
-      const storage = form.remember ? localStorage : sessionStorage;
+      // normalize stored user role to lowercase for consistent checks across app
+      const storedUser = user
+        ? { ...user, role: user.role ? user.role.toString().toLowerCase() : user.role }
+        : null;
+
+      const storage: Storage = form.remember ? localStorage : sessionStorage;
+
+      // store token under canonical key plus legacy key for compatibility
+      storage.setItem("authToken", token);
       storage.setItem("token", token);
-      if (user) storage.setItem("user", JSON.stringify(user));
+
+      if (storedUser) {
+        storage.setItem("authUser", JSON.stringify(storedUser));
+        storage.setItem("user", JSON.stringify(user)); // keep original as well
+      }
+
+      // helpful debug logs (remove for prod if desired)
+      // eslint-disable-next-line no-console
+      console.log("Saved authToken (first 20 chars):", token.slice?.(0, 20) + "...");
+      // eslint-disable-next-line no-console
+      console.log("Saved authUser:", storedUser);
 
       navigate("/hostel/dashboard", { replace: true });
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);
+      // eslint-disable-next-line no-console
       console.error(err);
       if (message !== "Validation failed")
         setServerError(message || "An unexpected error occurred");
